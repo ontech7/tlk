@@ -1,0 +1,54 @@
+[project]
+name = "tlk"
+version = "0.1.0"
+description = "Configurazione e diagnosi dei dispositivi Teltonika via USB, da terminale (non ufficiale)"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "ontech7" }]
+requires-python = ">=3.11"
+keywords = ["teltonika", "gps-tracker", "serial", "usb", "tui", "cli"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Natural Language :: Italian",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Terminals :: Serial",
+]
+dependencies = [
+    "pyserial",
+    "textual>=8.2,<8.3",  # TlkApp overrides the private App._handle_exception
+    "pyyaml",
+    "platformdirs",
+    "dnfile",
+]
+
+[project.urls]
+Homepage = "https://github.com/ontech7/tlk"
+Source = "https://github.com/ontech7/tlk"
+Issues = "https://github.com/ontech7/tlk/issues"
+
+[project.scripts]
+tlk = "tlk.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tlk"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

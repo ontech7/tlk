@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="240" viewBox="0 0 480 240" role="img" aria-labelledby="title">
+  <title id="title">TLK</title>
+  <rect width="480" height="240" rx="14" fill="#0b0f14"/>
+  <g fill="#7cb7ff" shape-rendering="crispEdges">
+    <rect x="40" y="36" width="16" height="28"/>
+    <rect x="56" y="36" width="16" height="28"/>
+    <rect x="72" y="36" width="16" height="28"/>
+    <rect x="88" y="36" width="16" height="28"/>
+    <rect x="104" y="36" width="16" height="28"/>
+    <rect x="120" y="36" width="16" height="28"/>
+    <rect x="136" y="36" width="16" height="28"/>
+    <rect x="152" y="36" width="16" height="28"/>
+    <rect x="184" y="36" width="16" height="28"/>
+    <rect x="200" y="36" width="16" height="28"/>
+    <rect x="312" y="36" width="16" height="28"/>
+    <rect x="328" y="36" width="16" height="28"/>
+    <rect x="392" y="36" width="16" height="28"/>
+    <rect x="408" y="36" width="16" height="28"/>
+    <rect x="88" y="64" width="16" height="28"/>
+    <rect x="104" y="64" width="16" height="28"/>
+    <rect x="184" y="64" width="16" height="28"/>
+    <rect x="200" y="64" width="16" height="28"/>
+    <rect x="312" y="64" width="16" height="28"/>
+    <rect x="328" y="64" width="16" height="28"/>
+    <rect x="376" y="64" width="16" height="28"/>
+    <rect x="392" y="64" width="16" height="28"/>
+    <rect x="88" y="92" width="16" height="28"/>
+    <rect x="104" y="92" width="16" height="28"/>
+    <rect x="184" y="92" width="16" height="28"/>
+    <rect x="200" y="92" width="16" height="28"/>
+    <rect x="312" y="92" width="16" height="28"/>
+    <rect x="328" y="92" width="16" height="28"/>
+    <rect x="344" y="92" width="16" height="28"/>
+    <rect x="360" y="92" width="16" height="28"/>
+    <rect x="376" y="92" width="16" height="28"/>
+    <rect x="88" y="120" width="16" height="28"/>
+    <rect x="104" y="120" width="16" height="28"/>
+    <rect x="184" y="120" width="16" height="28"/>
+    <rect x="200" y="120" width="16" height="28"/>
+    <rect x="312" y="120" width="16" height="28"/>
+    <rect x="328" y="120" width="16" height="28"/>
+    <rect x="376" y="120" width="16" height="28"/>
+    <rect x="392" y="120" width="16" height="28"/>
+    <rect x="88" y="148" width="16" height="28"/>
+    <rect x="104" y="148" width="16" height="28"/>
+    <rect x="184" y="148" width="16" height="28"/>
+    <rect x="200" y="148" width="16" height="28"/>
+    <rect x="216" y="148" width="16" height="28"/>
+    <rect x="232" y="148" width="16" height="28"/>
+    <rect x="248" y="148" width="16" height="28"/>
+    <rect x="264" y="148" width="16" height="28"/>
+    <rect x="280" y="148" width="16" height="28"/>
+    <rect x="312" y="148" width="16" height="28"/>
+    <rect x="328" y="148" width="16" height="28"/>
+    <rect x="392" y="148" width="16" height="28"/>
+    <rect x="408" y="148" width="16" height="28"/>
+  </g>
+  <path fill="none" stroke="#7cb7ff" stroke-opacity="0.55" stroke-width="1.6" stroke-linejoin="miter" d="M168 47 L179 47 L179 64 M168 53 L173 53 L173 64 M216 47 L227 47 L227 64 M216 53 L221 53 L221 64 M344 47 L355 47 L355 64 M344 53 L349 53 L349 64 M424 47 L435 47 L435 64 M424 53 L429 53 L429 64 M45 64 L45 81 L56 81 M51 64 L51 75 L56 75 M56 75 L72 75 M56 81 L72 81 M72 75 L88 75 M72 81 L88 81 M136 75 L125 75 L125 92 M136 81 L131 81 L131 92 M136 75 L152 75 M136 81 L152 81 M152 75 L168 75 M152 81 L168 81 M179 64 L179 81 L168 81 M173 64 L173 75 L168 75 M221 64 L221 92 M227 64 L227 92 M349 64 L349 92 M355 64 L355 92 M424 75 L413 75 L413 92 M424 81 L419 81 L419 92 M435 64 L435 81 L424 81 M429 64 L429 75 L424 75 M125 92 L125 120 M131 92 L131 120 M221 92 L221 120 M227 92 L227 120 M408 103 L397 103 L397 120 M408 109 L403 109 L403 120 M419 92 L419 109 L408 109 M413 92 L413 103 L408 103 M125 120 L125 148 M131 120 L131 148 M221 120 L221 148 M227 120 L227 148 M360 131 L349 131 L349 148 M360 137 L355 137 L355 148 M360 131 L376 131 M360 137 L376 137 M408 131 L419 131 L419 148 M408 137 L413 137 L413 148 M125 148 L125 176 M131 148 L131 176 M296 159 L307 159 L307 176 M296 165 L301 165 L301 176 M349 148 L349 176 M355 148 L355 176 M424 159 L435 159 L435 176 M424 165 L429 165 L429 176 M93 176 L93 193 L104 193 M99 176 L99 187 L104 187 M104 187 L120 187 M104 193 L120 193 M131 176 L131 193 L120 193 M125 176 L125 187 L120 187 M189 176 L189 193 L200 193 M195 176 L195 187 L200 187 M200 187 L216 187 M200 193 L216 193 M216 187 L232 187 M216 193 L232 193 M232 187 L248 187 M232 193 L248 193 M248 187 L264 187 M248 193 L264 193 M264 187 L280 187 M264 193 L280 193 M280 187 L296 187 M280 193 L296 193 M307 176 L307 193 L296 193 M301 176 L301 187 L296 187 M317 176 L317 193 L328 193 M323 176 L323 187 L328 187 M328 187 L344 187 M328 193 L344 193 M355 176 L355 193 L344 193 M349 176 L349 187 L344 187 M397 176 L397 193 L408 193 M403 176 L403 187 L408 187 M408 187 L424 187 M408 193 L424 193 M435 176 L435 193 L424 193 M429 176 L429 187 L424 187"/>
+</svg>

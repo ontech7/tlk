@@ -1,0 +1,60 @@
+Log Enabled for UART[2]
+[2026.12.02 10:18:22]-[NETWORK]	ERROR @ network.c(0):pdp activation failed! acc id: 52, error cause: 3105, evt_sending: enabled
+[2026.12.02 10:18:22]-[NETWORK]	attempting to activate pdp with account id: 52, login: , pass: 
+[2026.12.02 10:18:22]-[GPRS.OPEN.0094]	Waiting for pdp act result, try: 2, waiting: 60 sec
+[2026.12.02 10:18:23]-[MovDetect]	Delaying movement 1 -> 0, cnt:46 tmo:60
+[2026.12.02 10:18:23]-[NETWORK]	ERROR @ network.c(0):[GPRS.OPEN.0094] Error: 8
+[2026.12.02 10:18:23]-[NETWORK]	[ERROR.HANDLER.0094] Caller: 0/gprs open, code: 8
+[2026.12.02 10:18:23]-[TSYNC]	ERROR @ time.c(0):NTP Failed! Result:-6 Retry:30s Fails:1
+[2026.12.02 10:18:24]-[AXL.CLBR]	Waiting... (Fix:0 Ign:1)
+[2026.12.02 10:18:24]-[PWR.SAVE]	GPS on time: 61, GPS off time: 0 GPS on 100 proc
+[2026.12.02 10:18:29]-[SLEEP]	Sleep:0, not allowed! Reason:Disabled by CFG
+[2026.12.02 10:18:29]-[OVERSPD]	Scenario disabled!
+[2026.12.02 10:18:29]-[REC.SEND.1]	Mode: 1/Home on Moving. Time for next periodic data sending: 70 / 120
+[2026.12.02 10:18:38]-[REC.SEND.1]	gprs is closed, try to open
+[2026.12.02 10:18:38]-[NETWORK]	attempting to create pdp params. apn: <APN>, len: 18
+[2026.12.02 10:18:38]-[NETWORK]	[GPRS.OPEN.0486] Waiting for pdp create result, waiting: 10 sec
+[2026.12.02 10:18:38]-[NETWORK]	create pdp param success! account id: 52, evt sending: enabled
+[2026.12.02 10:18:38]-[NETWORK]	pdp create event received!
+[2026.12.02 10:18:38]-[TRACK]	MinPeriod record action [30=<68]
+[2026.12.02 10:18:38]-[REC.SEND.1]	Mode: 0/Home on Stop. Period: 30. Starting periodic data sending
+[2026.12.02 10:18:38]-[REC.GEN]	Periodic low priority record saved @ 0x00000045
+[2026.12.02 10:18:38]-[REC.GEN]	.0 Set 1 min required records to send!
+[2026.12.02 10:18:38]-[CODEC.APP]	Rec found at 0x00000000, sort:1
+[2026.12.02 10:18:38]-[REC.SEND.1]	Have enough records to send!
+[2026.12.02 10:18:38]-[REC.SEND.1]	Retrying to open gprs in 2s
+[2026.12.02 10:18:49]-[ATCMD]	<<AT+COPS?
+[2026.12.02 10:18:49]-[ATCMD]	>>[126] +COPS: 0,2,"22210"
+[2026.12.02 10:18:49]-[ATCMD]	>>[126] OK
+[2026.12.02 10:18:49]-[ATCMD]	<<AT+CREG?
+[2026.12.02 10:18:49]-[ATCMD]	>>[130] +CREG: 2,1,"0000","00000000",0
+[2026.12.02 10:18:49]-[AT.RSP]	Status: 1 / Area Code: 0 / Cell ID: 0 / Registration Mode: 0 / Registered To Home Network
+[2026.12.02 10:19:02]-[NETWORK]	WARNING @ 2953:[ERROR.HANDLER.0486] Max err cnt reached 10/10. Disconnect from network
+[2026.12.02 10:19:02]-[MODEM]	Changing Modem State from:0 to:2
+[2026.12.02 10:19:02]-[MODEM.ACTION]	Modem restart handler begin
+[2026.12.02 10:19:02]-[ATCMD]	<<AT+CFUN=0
+[2026.12.02 10:19:04]-[NETWORK]	ERROR @ network.c(0):[GPRS.OPEN.0486] Error: 9
+[2026.12.02 10:19:05]-[IND]	Lock scenario GSMError -> LED:GSM Red Vibro:0 Audio:0
+[2026.12.02 10:19:06]-[REC.SEND.1]	Modem disabled
+[2026.12.02 10:19:07]-[ATCMD]	<<AT+CFUN=1
+[2026.12.02 10:19:07]-[AT.RSP]	Status: 2 / Area Code: 0 / Cell ID: 0 / Registration Mode: 0 / Not Registered, But searching for OP
+[2026.12.02 10:19:08]-[MODEM.ACTION]	WARNING @ 359:Modem not ready. Skip
+[2026.12.02 10:19:18]-[MODEM]	Changing Modem State from:2 to:1
+[2026.12.02 10:31:43]-[CMD.DEBUG]	Command not found! From:2 (  getver)
+[2026.12.02 10:31:43]-[IO.APP]	Ignition changed:1->0 (0)
+[2026.12.02 10:31:43]-[ModeChange]	Home on Stop profile is updated and reloaded
+[2026.12.02 10:31:43]-[REC.GEN]	Record Content:
+	Timestamp: 1796207503000
+	Priority : 1
+	GPS Fix  : 0
+	IO ID[ 21]: 3	
+	Record Size:	115 Bytes
+[2026.12.02 10:31:46]-[NETWORK]	[SEND.DATA.0775] Waiting for socket send result, waiting: 10 sec
+[2026.12.02 10:31:46]-[NETWORK]	data send to socket: 5, successfull! evt sending: enabled, VR socket: 0
+[2026.12.02 10:31:47]-[NETWORK]	[IND] received data from socket!
+[2026.12.02 10:31:47]-[NETWORK.PARSER]	Parsing data from 0 socket, data len: 4
+DUMP DATA START:
+00 00 00 02 
+DUMP DATA END
+[2026.12.02 10:31:47]-[NETWORK.PARSER]	Server: 0, Record ACK received: 2, expected 2
+[2026.12.02 10:31:50]-[MODEM.ACTION]	GSM Update Reason:Periodic

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sintetico, scritto a mano per i test dell'importatore: nessun dato reale, nessun testo di terzi. -->
+<Sintetico>
+  <Base>
+    <View Name="Collegamento">
+      <NumberInput ParameterId="2005" ParameterType="Int32" Label="Door" Min="0" Max="65535" Default="" />
+      <TextBox ParameterId="2001" ParameterType="String" Label="Nick" Default="" TextMaxLength="12" />
+      <TextBox ParameterId="2004" ParameterType="String" Label="Host" Validate="Regex^[a-z]+$" Default="" TextMaxLength="20" />
+      <Collection ParameterId="5000" Collection="Modo" Label="Mode" Default="1" />
+      <NumberInput ParameterId="5001" ParameterType="Float" Label="Ratio" Min="0.5" Max="2.0" Default="1.0" Units="x" />
+      <NumberInput ParameterId="5002" ParameterType="Byte" Label="Small" />
+      <Rule ParameterId="5003" />
+      <Collection ParameterId="5010" Collection="MaskFive" Label="Five" Default="0" />
+      <Collection ParameterId="5011" Collection="MaskThree" Label="Three" Default="0" />
+      <Collection ParameterId="5012" Collection="MaskZero" Label="Zero" Default="0" />
+      <Collection ParameterId="5013" Collection="MaskBroken" Label="Broken" Default="0" />
+      <NumberInput ParameterId="5020" ParameterType="UInt64" Label="Big" Min="0" Max="9007199254740993" />
+      <NumberInput ParameterId="5021" ParameterType="Int32" Label="Odd" Min="Infinity" Max="nan" />
+      <!-- Limiti che rimandano al valore di un altro id (MinId/MaxId), uno dei due senza Min o Max. -->
+      <NumberInput ParameterId="5030" ParameterType="Int32" Label="Low mark" Min="10" MaxId="5031" Units="u" />
+      <NumberInput ParameterId="5031" ParameterType="Int32" Label="High mark" MinId="5030" Max="200" Units="u" />
+      <NumberInput ParameterId="5032" ParameterType="Int32" Label="Lost mark" MinId="5099" Max="9" />
+      <NumberInput ParameterId="5033" ParameterType="Float" Label="Soft mark" Min="0.5" MaxId="5034" />
+      <NumberInput ParameterId="5034" ParameterType="Float" Label="Soft top" Min="1.0" Max="4.5" />
+      <Placeholder Guid="Add_Vol_g" />
+    </View>
+  </Base>
+  <BaseExtension>
+    <Software Version="1.0.0" Title="base">
+      <Remove></Remove>
+      <Add>
+        <Item Guid="Add_Vol_g">
+          <NumberInput ParameterId="9000" ParameterType="Int32" Label="Level" Min="0" Max="10" Default="5" />
+        </Item>
+      </Add>
+    </Software>
+    <Software Version="1.1.0" DiffFor="1.0.0" Title="uno">
+      <Hardware Version="HW1:1" FmType="FMX100">
+        <Remove>
+          <NumberInput ParameterId="9002" ParameterType="Int32" Label="Gone" Min="0" Max="1" />
+        </Remove>
+        <Add>
+          <NumberInput ParameterId="9000" ParameterType="Int32" Label="Level" Min="0" Max="100" Default="40" Units="%" />
+          <Collection ParameterId="9001" Collection="Bits" Label="Flags" Default="0" />
+        </Add>
+      </Hardware>
+      <Hardware Version="HW2:1,HW3:[1-2]">
+        <NumberInput ParameterId="9000" ParameterType="Int32" Label="Level" Min="0" Max="7" Default="1" />
+      </Hardware>
+    </Software>
+    <Software Version="1.2.0" DiffFor="1.1.0" Title="due">
+      <Hardware Version="HW1:1">
+        <NumberInput ParameterId="9003" ParameterType="Int32" Label="Late" Min="1" Max="3" Default="2" />
+        <Add>
+          <Item Guid="Add_Suoni_g">
+            <Pagina Name="Suoni e luci">
+              <IOItem Name="Finto ingresso">
+                <NumberInput ParameterId="9004" ParameterType="Int32" Label="Beep" Min="0" Max="9" />
+              </IOItem>
+            </Pagina>
+          </Item>
+          <Item Guid="Add_Senza_pagina_g">
+            <IOItem Name="Non una pagina">
+              <NumberInput ParameterId="9005" ParameterType="Int32" Label="Loose" Min="0" Max="1" />
+            </IOItem>
+          </Item>
+        </Add>
+      </Hardware>
+    </Software>
+  </BaseExtension>
+  <Collections>
+    <CollectionConfiguration Name="Modo" CollectionType="Byte">
+      <CollectionItem Text="Off" Value="0" />
+      <CollectionItem Text="On" Value="1" />
+      <CollectionItem Text="Auto" Value="2" />
+    </CollectionConfiguration>
+    <CollectionConfiguration Name="Bits" CollectionType="Int32" Mask="F">
+      <CollectionItem Text="First" Value="0" />
+      <CollectionItem Text="Second" Value="1" />
+    </CollectionConfiguration>
+    <CollectionConfiguration Name="MaskFive" CollectionType="Int32" Mask="5">
+      <CollectionItem Text="One" Value="1" />
+    </CollectionConfiguration>
+    <CollectionConfiguration Name="MaskThree" CollectionType="Int32" Mask="3">
+      <CollectionItem Text="Zero" Value="0" />
+    </CollectionConfiguration>
+    <CollectionConfiguration Name="MaskZero" CollectionType="Byte" Mask="0">
+      <CollectionItem Text="A" Value="0" />
+      <CollectionItem Text="B" Value="1" />
+      <CollectionItem Text="C" Value="2" />
+      <CollectionItem Text="D" Value="3" />
+    </CollectionConfiguration>
+    <CollectionConfiguration Name="MaskBroken" CollectionType="Int32" Mask="not-hex">
+      <CollectionItem Text="A" Value="0" />
+      <CollectionItem Text="B" Value="2" />
+    </CollectionConfiguration>
+  </Collections>
+  <Hardware>
+    <HardwareVersionType Version="HW1:1" FmType="FMX100" />
+    <HardwareVersionType Version="HW2:1" FmType="FMX200" />
+    <HardwareVersionType Version="HW9:1" FmType="FMX900" />
+  </Hardware>
+  <Localization>
+    <Parameter Id="9000">
+      <Label>Synthetic level</Label>
+      <Tooltip>How strong the synthetic level is.
+        Minimum = {min}, maximum = {max}, from {startid}
+      </Tooltip>
+    </Parameter>
+  </Localization>
+</Sintetico>

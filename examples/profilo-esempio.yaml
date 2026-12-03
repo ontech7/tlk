@@ -1,0 +1,12 @@
+# Profilo di esempio per `tlk confronta` e `tlk applica`.
+# Prova senza dispositivo, dalla cartella del repository:
+#   tlk --finto tests/fixtures confronta examples/profilo-esempio.yaml --json
+modello: GH52:1
+nome: Esempio
+parametri:
+  - id: 102
+    valore: 0
+    nota: modalità sonno disattivata
+  - id: 13050
+    valore: 40
+    nota: volume

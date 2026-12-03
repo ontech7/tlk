@@ -1,0 +1,16 @@
+# Dati del dispositivo: IMEI, APN, credenziali, numeri
+*.cfg
+backup/
+gh5200_raw/
+*.rawlog
+# File di terze parti (Configurator scaricato, risorse estratte): mai nel repo
+configurator/
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+dist/
+
+# Lavoro degli agenti
+.superpowers/

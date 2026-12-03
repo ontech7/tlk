@@ -1,0 +1,35 @@
+tlk
+Copyright 2026 ontech7
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Not affiliated with Teltonika
+-----------------------------
+tlk is an independent, unofficial project. It is not affiliated with,
+sponsored by or endorsed by Teltonika or any of its group companies.
+
+No Teltonika material
+---------------------
+This repository and the packages built from it do not contain or distribute
+any file, source code, binary, data, documentation or text of Teltonika.
+
+The Teltonika Configurator must be obtained from Teltonika and used under
+Teltonika's own terms. The command `tlk importa-configurator` only reads the
+user's own copy of it, locally, on the user's computer, to build the
+parameter tables tlk needs; nothing is uploaded, executed or redistributed.
+
+The files in tests/fixtures are short, sanitized samples of what a device
+sends over USB (replies, status frames, log lines), used only by the tests.
+
+Trademarks
+----------
+"Teltonika" and the names of Teltonika products are trademarks of their
+respective owners. They are used here only to identify the devices tlk is
+compatible with.
+
+No warranty
+-----------
+tlk is provided "AS IS", without warranties or conditions of any kind (see
+sections 7 and 8 of the License). Writing a wrong configuration can make a
+device stop reporting to its server. Before every write tlk saves a backup of
+the configuration: always keep it.

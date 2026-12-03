@@ -1,0 +1,22 @@
+# Nomi italiani dei parametri, in parole semplici per chi non è del mestiere.
+# Testo nostro: non copia le etichette di Teltonika.
+102: Modalità sonno
+103: Attesa prima del sonno (minuti)
+107: Generazione dei record (con o senza attesa dell'orario)
+2000: Connessione dati
+2001: APN
+2002: Utente dell'APN
+2003: Password dell'APN
+2004: Server
+2005: Porta
+2006: Protocollo di invio (0 TCP, 1 UDP)
+2007: Server di riserva
+2008: Porta del server di riserva
+10000: Registrazione da fermo, in rete di casa (secondi)
+10005: Invio da fermo, in rete di casa (secondi)
+10050: Registrazione in movimento, in rete di casa (secondi)
+10055: Invio in movimento, in rete di casa (secondi)
+12100: Uomo a terra
+13050: Volume
+14193: Segnalazione «Sono vivo» (vibrazione e suono)
+14195: Durata di ogni impulso (millisecondi)

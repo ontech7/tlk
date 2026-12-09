@@ -1,25 +1,45 @@
 <p align="center"><img src="docs/assets/tlk.svg" alt="TLK" width="360"></p>
 
-```
-████████╗██╗     ██╗  ██╗
-╚══██╔══╝██║     ██║ ██╔╝
-   ██║   ██║     █████╔╝
-   ██║   ██║     ██╔═██╗
-   ██║   ███████╗██║  ██╗
-   ╚═╝   ╚══════╝╚═╝  ╚═╝
-```
+<h1 align="center">tlk</h1>
 
-> **English summary.** `tlk` is an unofficial, cross-platform (Windows, macOS, Linux) terminal tool to read, configure and diagnose Teltonika GPS devices over USB. It is an alternative to the Teltonika Configurator (a Windows program) for people who work from a terminal: a mouse-friendly TUI for people, and a headless mode with JSON output for scripts and AI agents. It needs no .NET runtime. Every write is previewed, confirmed, backed up and read back. So far it has been tested only on macOS with a GH5200. Not affiliated with or endorsed by Teltonika. The interface and the docs are in Italian. Licensed under Apache-2.0.
+<p align="center">
+  <b>Legge, configura e diagnostica i dispositivi Teltonika collegati via USB, da terminale.</b><br>
+  Windows · macOS · Linux · senza runtime .NET · non ufficiale
+</p>
 
-# tlk
+<p align="center"><img src="docs/assets/tui-server.gif" alt="tlk: avvio, «Collega a un server» con un server preimpostato, conferma, backup e rilettura" width="880"><br>
+  <sub>Registrato con il dispositivo finto e metadati d'esempio: nessun dato reale (vedi <a href="#registrazioni-del-readme">Registrazioni del README</a>).</sub>
+</p>
 
-`tlk` legge, configura e diagnostica i dispositivi Teltonika collegati via USB, da terminale.
+<details>
+<summary><b>English summary</b></summary>
 
-È un'alternativa **non ufficiale** al Teltonika Configurator, un programma per Windows. Il Configurator resta lo strumento di riferimento; `tlk` serve a chi lavora da terminale o su macOS e Linux, e a chi vuole automatizzare. In breve:
+`tlk` is an unofficial, cross-platform (Windows, macOS, Linux) terminal tool to read, configure and diagnose Teltonika GPS devices over USB. It is an alternative to the Teltonika Configurator (a Windows program) for people who work from a terminal: a mouse-friendly TUI for people, and a headless mode with JSON output for scripts and AI agents. It needs no .NET runtime. Every write is previewed, confirmed, backed up and read back. So far it has been tested only on macOS with a GH5200. Not affiliated with or endorsed by Teltonika. The interface and the docs are in Italian. Licensed under Apache-2.0.
 
-- **multipiattaforma**: Windows, macOS e Linux, senza runtime .NET;
-- **TUI** per le persone, utilizzabile anche con il mouse;
-- **modalità headless** con uscita JSON per gli script e per gli agenti AI.
+</details>
+
+## Indice
+
+- [Perché tlk](#perché-tlk)
+- [Stato](#stato)
+- [Installazione](#installazione)
+- [Primo uso: le descrizioni dei parametri](#primo-uso-le-descrizioni-dei-parametri)
+- [Interfaccia a schermo (TUI)](#interfaccia-a-schermo-tui)
+- [Senza interfaccia (script e agenti)](#senza-interfaccia-script-e-agenti)
+- [Sicurezza](#sicurezza)
+- [Problemi frequenti](#problemi-frequenti)
+- [Sviluppo](#sviluppo)
+- [Licenza](#licenza)
+
+## Perché tlk
+
+`tlk` è un'alternativa **non ufficiale** al Teltonika Configurator, un programma per Windows. Il Configurator resta lo strumento di riferimento; `tlk` serve a chi lavora da terminale o su macOS e Linux, e a chi vuole automatizzare.
+
+- **Multipiattaforma**: Windows, macOS e Linux, senza runtime .NET.
+- **TUI** per le persone, utilizzabile anche con il mouse: compiti guidati (server, profili, backup, diagnosi, log) e una modalità esperto con tutti i parametri.
+- **Modalità headless** con uscita JSON per gli script e per gli agenti AI.
+- **Scritture prudenti**: ogni scrittura è mostrata in anteprima, confermata, preceduta da un backup e riletta. Vedi [Sicurezza](#sicurezza).
+- **Log e diagnosi in italiano**: il log del dispositivo tradotto e diviso per categoria, e una diagnosi che dice cosa non va, dal più grave.
 
 Il progetto non è affiliato a Teltonika né approvato da loro: vedi [NOTICE](NOTICE).
 
@@ -40,16 +60,11 @@ Servono:
 - [uv](https://docs.astral.sh/uv/), che installa anche Python;
 - git, che uv usa per scaricare da GitHub.
 
-Installare uv:
-
-- macOS e Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh` (oppure `brew install uv` su macOS);
-- Windows (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
-
-Installare git:
-
-- macOS: `xcode-select --install` oppure Homebrew;
-- Windows: Git for Windows;
-- Linux: il pacchetto `git` della distribuzione.
+| Sistema | uv | git |
+|---|---|---|
+| macOS | `curl -LsSf https://astral.sh/uv/install.sh \| sh` oppure `brew install uv` | `xcode-select --install` oppure Homebrew |
+| Linux | `curl -LsSf https://astral.sh/uv/install.sh \| sh` | il pacchetto `git` della distribuzione |
+| Windows (PowerShell) | `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 \| iex"` | Git for Windows |
 
 Poi installa `tlk`:
 
@@ -60,7 +75,7 @@ uv tool install git+https://github.com/ontech7/tlk
 Se dopo l'installazione `tlk` non viene trovato, esegui `uv tool update-shell` e riapri il terminale.
 
 - Aggiornare: `uv tool upgrade tlk`.
-- Disinstallare: `uv tool uninstall tlk`. I dati (sotto) restano.
+- Disinstallare: `uv tool uninstall tlk`. I dati (vedi [Dove stanno i dati](#dove-stanno-i-dati)) restano.
 
 ## Primo uso: le descrizioni dei parametri
 
@@ -71,7 +86,8 @@ Per mostrare nomi, tipi e limiti dei parametri, `tlk` usa i metadati del modello
 
 Il comando legge il file localmente e salva le tabelle dei parametri nella cartella dati. Non lo installa, non lo esegue, non carica niente in rete. Lo zip poi si può tenere o cancellare.
 
-Le tabelle salvate in `modelli/` vengono dalla tua copia del Configurator e contengono le descrizioni di Teltonika: tienile per te, non condividerle e non metterle in un repository.
+> [!IMPORTANT]
+> Le tabelle salvate in `modelli/` vengono dalla tua copia del Configurator e contengono le descrizioni di Teltonika: tienile per te, non condividerle e non metterle in un repository.
 
 Senza questo passo `tlk` funziona lo stesso, ma controlla solo i caratteri dei valori e non i limiti, e lo dice:
 
@@ -92,13 +108,14 @@ Modelli importati, backup, log e profili stanno nella cartella dati dell'utente:
 
 La variabile `TLK_DATA_DIR` ne indica un'altra. Dentro ci sono `modelli/`, `backup/`, `log/`, `profili/` e, se lo crei, `server.yaml`.
 
-## Uso
+## Interfaccia a schermo (TUI)
 
-### Interfaccia a schermo (TUI)
+> [!NOTE]
+> Le registrazioni di questa pagina usano il dispositivo finto e metadati d'esempio scritti per la demo (sezioni e limiti inventati, nessun testo di Teltonika); la diagnosi è accorciata a pochi secondi. Come rifarle: [Registrazioni del README](#registrazioni-del-readme).
 
 `tlk` senza argomenti apre l'interfaccia. All'avvio la scritta `TLK` si compone e compare una riga per ogni controllo davvero finito (porta, modello, parametri, collegamento). Si salta con Invio, Esc, spazio o un clic. `--senza-animazione` (o `TLK_SENZA_ANIMAZIONE=1`) la toglie; `TLK_MOVIMENTO_RIDOTTO=1` la rende statica.
 
-La prima schermata elenca i compiti, da scegliere con il numero o con un clic:
+La barra in alto mostra modello, firmware, IMEI abbreviato, stato della rete, operatore, segnale e batteria. La prima schermata elenca i compiti, da scegliere con il numero o con un clic:
 
 | Tasto | Compito |
 |---|---|
@@ -116,7 +133,9 @@ Altri tasti:
 - nella modalità esperto: `/` cerca, `w` scrivi, `u` annulla, `r` rileggi;
 - nel log: spazio pausa, `s` salva, `o` riga originale, `Fine` torna in fondo.
 
-I pulsanti dei server del compito 1 vengono da `server.yaml` nella cartella dati:
+### Collega a un server
+
+È la registrazione in cima alla pagina: un pulsante compila server e porta, `w` mostra le sole modifiche, la conferma salva un backup, scrive e rilegge ogni valore. I pulsanti dei server vengono da `server.yaml` nella cartella dati:
 
 ```yaml
 - nome: Server di prova
@@ -126,7 +145,21 @@ I pulsanti dei server del compito 1 vengono da `server.yaml` nella cartella dati
   nota: facoltativa
 ```
 
-I profili (compiti 2 e 3, `tlk applica`, `tlk confronta`) sono file YAML:
+### Modalità esperto
+
+Tutti i parametri, per sezione o per ID, con i limiti del modello. Un valore fuori dai limiti è segnalato subito e non parte; le modifiche si scrivono insieme, con la stessa conferma, lo stesso backup e la stessa rilettura.
+
+![Modalità esperto: sezione «Rete dati (GPRS)», porta fuori dai limiti, correzione e scrittura riuscita](docs/assets/tui-esperto.gif)
+
+### Log in diretta e diagnosi
+
+Il log del dispositivo arriva tradotto in italiano e diviso per categoria (rete, record, modem, GPS, comando, sonno, errore, altro), con una spiegazione sotto le righe che contano. «Perché non si collega?» ascolta il log per 60 secondi, poi legge stato e configurazione e dice cosa non va, dal più grave.
+
+![Log in diretta in italiano, poi la diagnosi «Perché non si collega?»](docs/assets/tui-diagnosi.gif)
+
+### Profili
+
+I profili (compiti 2 e 3, `tlk applica`, `tlk confronta`) sono file YAML. Un esempio è in [examples/profilo-esempio.yaml](examples/profilo-esempio.yaml):
 
 ```yaml
 modello: GH52:1
@@ -139,9 +172,11 @@ parametri:
 
 Un profilo non può contenere la keyword (`10`) né i parametri della SIM o del singolo dispositivo: `2001`–`2003`, `801`, `802`, `4000`–`4199` e `6000`–`6009`. Un valore che YAML leggerebbe come un altro numero o come vero/falso (`010`, `0x1F`, `yes`) va tra virgolette.
 
-### Senza interfaccia (script e agenti)
+## Senza interfaccia (script e agenti)
 
-Ogni sottocomando con `--json` fa una cosa sola, non chiede niente e risponde con una busta JSON:
+Ogni sottocomando fa una cosa sola e non chiede niente. Senza `--json` risponde con testo in italiano; con `--json` risponde con una busta JSON.
+
+![Da riga di comando: info, lettura, un valore rifiutato, una scrittura con --conferma e lo stato in JSON](docs/assets/cli.gif)
 
 ```
 tlk rileva --json                 # dispositivi collegati
@@ -153,6 +188,8 @@ tlk backup --json                 # salva la configurazione in un .cfg
 tlk diagnosi --secondi 60 --json  # cosa non va, dal più grave
 tlk log --segui --secondi 30      # eventi del log, in italiano
 ```
+
+Gli altri sottocomandi: `confronta`, `applica`, `ripristina`, `modelli`, `importa-configurator` (`tlk --help` li elenca tutti).
 
 Codici di uscita principali:
 
@@ -213,7 +250,7 @@ uv run pytest
 - I test usano un dispositivo finto (`FakeDevice`, `src/tlk/fake.py`) con le risposte di `tests/fixtures`: non serve hardware. La suite completa dura circa 9 minuti.
 - Senza dispositivo si prova tutto con `--finto tests/fixtures`, per esempio `uv run tlk --finto tests/fixtures info --json`.
 
-Struttura:
+### Struttura
 
 | Percorso | Cosa contiene |
 |---|---|
@@ -228,6 +265,7 @@ Struttura:
 | `src/tlk/tui/` | interfaccia a schermo (Textual) |
 | `src/tlk/names_it.yaml` | nomi italiani dei parametri, scritti da noi |
 | `tests/` | test e fixture (dati di esempio, nessun dato reale) |
+| `docs/demo/` | script e registrazioni delle GIF di questo README |
 
 ### Aggiungere un modello
 
@@ -237,6 +275,19 @@ I metadati non si scrivono a mano: `tlk importa-configurator` crea una tabella p
 2. controlla con `tlk info` e `tlk leggi` che il dispositivo risponda come descritto in [docs/protocollo.md](docs/protocollo.md);
 3. se serve, aggiungi i nomi italiani in `src/tlk/names_it.yaml` e le sezioni in `SECTION_NAMES` (`src/tlk/tui/expert.py`);
 4. segnala com'è andata, con modello, firmware e sistema operativo, per la tabella [Stato](#stato).
+
+### Registrazioni del README
+
+Le GIF in `docs/assets/` si rifanno con [VHS](https://github.com/charmbracelet/vhs), dalla radice del repository. Servono `vhs` e `ttyd` (su macOS `brew install vhs ttyd`), `zsh` e, per `cli.tape`, `jq`:
+
+```
+vhs docs/demo/tui-server.tape
+vhs docs/demo/tui-esperto.tape
+vhs docs/demo/tui-diagnosi.tape
+vhs docs/demo/cli.tape
+```
+
+Ogni registrazione crea una cartella dati temporanea in `/tmp` e usa [`docs/demo/demo.py`](docs/demo/demo.py): il dispositivo finto di `tests/fixtures`, metadati d'esempio scritti a mano, il log della fixture ripetuto con l'ora attuale e una diagnosi di 8 secondi. Non tocca la tua cartella dati né un dispositivo vero.
 
 ### Contribuire
 
